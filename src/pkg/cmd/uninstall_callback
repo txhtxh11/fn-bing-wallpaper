@@ -1,0 +1,15 @@
+#!/bin/bash
+# fn-bing-wallpaper-weekly 1.1.0 · 卸载回调
+# 只清自己的调度；用户下载的壁纸、已入库的壁纸记录一律保留。
+set -u
+
+CRON_FILE="/etc/cron.d/fn-bing-wallpaper-weekly"
+
+rm -f "$CRON_FILE" 2>/dev/null || true
+
+# 清 1.0.x 可能残留在 root crontab 的任务
+if crontab -l >/dev/null 2>&1; then
+  crontab -l 2>/dev/null | grep -v 'fn-bing-wallpaper-weekly' | crontab - 2>/dev/null || true
+fi
+
+exit 0

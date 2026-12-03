@@ -1,0 +1,41 @@
+[
+    {
+        "stepTitle": "壁纸设置",
+        "items": [
+            {
+                "type": "text",
+                "field": "wizard_dl_dir",
+                "label": "壁纸保存目录",
+                "initValue": "/vol1/1000/bing-wallpaper",
+                "helpText": "每天下载的必应 4K 壁纸保存在这里，只保留最近 7 张（含缩略图）。目录不存在会自动创建，并交给下面填写的用户所有。",
+                "rules": []
+            },
+            {
+                "type": "text",
+                "field": "wizard_uid",
+                "label": "壁纸所属用户 UID",
+                "initValue": "1000",
+                "helpText": "下载与图片处理以该用户身份运行（不需要 root），壁纸也只设置给这个用户，默认 1000。必须是 fnOS 里已存在的用户，可用 id -u 用户名 查看。",
+                "rules": []
+            },
+            {
+                "type": "select",
+                "field": "wizard_reboot_run",
+                "label": "开机自动补刷",
+                "initValue": "true",
+                "options": [
+                    {
+                        "label": "开启",
+                        "value": "true"
+                    },
+                    {
+                        "label": "关闭",
+                        "value": "false"
+                    }
+                ],
+                "helpText": "开启后每次开机延迟 60 秒补跑一次，防止 00:05 那一刻 NAS 正好关机。关闭后不再保留开机任务。",
+                "rules": []
+            }
+        ]
+    }
+]

@@ -1,0 +1,18 @@
+#!/bin/bash
+# fn-bing-wallpaper-weekly 1.1.0 · 定时任务型应用，无常驻进程
+# 调度由 /etc/cron.d/fn-bing-wallpaper-weekly 负责。
+
+case "$1" in
+start|stop)
+    exit 0
+    ;;
+status)
+    if [ -f /etc/cron.d/fn-bing-wallpaper-weekly ]; then
+        exit 0
+    fi
+    exit 1
+    ;;
+*)
+    exit 1
+    ;;
+esac
