@@ -41,3 +41,7 @@
 - 保留 appname `fn-bing-wallpaper-weekly`，可直接覆盖升级 1.0.4。
 - 升级保留下载目录、已下载图片、`cron.log`、`last_set.txt` 与已入库记录。
 - `.fpk` 按 fnOS 要求打成 gzip 压缩的 tar（`1f 8b`），内部 `app.tgz` 同为 tar.gz，`checksum` = 内层 `app.tgz` 的 MD5；不再使用裸 tar 或带 `@PaxHeader` 的包。
+
+### 验证
+
+- 2026-12-03：82（fnOS，x86）应用中心手动安装 1.1.0 成功并正常运行（用户确认）。

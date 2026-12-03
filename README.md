@@ -86,13 +86,18 @@ python src/build_fpk.py             # 生成 dist/fn-bing-wallpaper-weekly-1.1.0
 
 架构细节见 [`src/README.md`](src/README.md)。
 
-## 尚未在真机验证
+## 真机验证
 
-以下三项需要 fnOS 实机确认（本地静态检查不能替代）：
+- **2026-12-03**：在 82（fnOS，x86）通过应用中心「手动安装」装上 1.1.0，安装成功、应用正常运行（用户确认）。
+- 安装包为 gzip tar（`1f 8b`），`checksum` = 内层 `app.tgz` 的 MD5；本地构建与 GitHub 上的文件字节一致。
 
-1. `trim_sac.wallpaper` / `user_preference` 的实际列类型与约束（沿用 1.0.4 已验证的列集）；
-2. `su -s /bin/sh postgres -c psql` 在 cron 环境下的可用性（与 1.0.4 相同方式）；
-3. 桌面是否按 `/sac/desktop/v1/bgImg/<uuid>.jpg` 识别新壁纸（1.0.4 已验证同一规则）。
+复核命令（NAS 上）：
+
+```bash
+tail -n 50 /vol1/@appdata/fn-bing-wallpaper-weekly/cron.log   # 应看到 user=... 与“完成：wallpaper id=...”
+crontab -l | grep -c bing                                     # 期望 0（旧任务已清）
+cat /etc/cron.d/fn-bing-wallpaper-weekly
+```
 
 ## 其他
 

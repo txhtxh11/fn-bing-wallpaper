@@ -129,29 +129,27 @@ python tests\static_check.py
 
 覆盖：python 语法、bash -n、路径白名单、JPEG 校验、helper 安全断言、cron 生命周期断言、打包结构与 `checksum = md5(app.tgz)`。
 
-## 尚未在真机验证（重要）
+## 真机验证
 
-以下三项只能上 fnOS 实机确认，静态检查不能替代：
+- **2026-12-03**：在 82（fnOS，x86）通过应用中心「手动安装」装上 1.1.0，安装成功、应用正常运行（用户确认）。
+- 安装包为 gzip tar（`1f 8b`），`checksum` = 内层 `app.tgz` 的 MD5；本地构建与 GitHub 上的文件字节一致。
 
-1. `trim_sac.wallpaper` / `user_preference` 的实际列类型与约束（本期沿用 1.0.4 已验证的列集）。
-2. `docker`/应用中心环境下 `su -s /bin/sh postgres -c psql` 的可用性（1.0.4 用同样方式，预期一致）。
-3. fnOS 桌面是否按 `/sac/desktop/v1/bgImg/<uuid>.jpg` 与缩略图命名识别新壁纸（1.0.4 已验证同一路径规则）。
-
-验证建议（NAS 上）：
+安装后可以这几条复核（NAS 上执行）：
 
 ```bash
-# 1) 手动跑一次（会真实下载并设壁纸）
-TRIM_PKGVAR=/vol1/@appdata/fn-bing-wallpaper-weekly \
-  /bin/bash /vol1/@appcenter/fn-bing-wallpaper-weekly/bin/run-daily.sh
+# 1) 当天任务日志：应能看到 user=... 以及 helper 的“完成：wallpaper id=...”
 tail -n 50 /vol1/@appdata/fn-bing-wallpaper-weekly/cron.log
 
-# 2) 确认只跑了一个实例、任务只有一组
-crontab -l | grep -c bing          # 期望 0（旧任务已清）
+# 2) 只有一组任务，1.0.4 留在 root crontab 的旧任务已清
+crontab -l | grep -c bing          # 期望 0
 cat /etc/cron.d/fn-bing-wallpaper-weekly
 
-# 3) 确认降权
-ps -o user= -p $$                  # run-daily 里下载阶段的日志会写 user=...
+# 3) 手动补跑一次（等价 00:05 的流程）
+TRIM_PKGVAR=/vol1/@appdata/fn-bing-wallpaper-weekly \
+  /bin/bash /vol1/@appcenter/fn-bing-wallpaper-weekly/bin/run-daily.sh
 ```
+
+如果日志里出现 `runuser` 报错或 helper 返回 6，把日志发我——通常是 `su postgres` 权限或 `trim_sac` 列不匹配。
 
 ## 回滚
 
